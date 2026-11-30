@@ -12,8 +12,23 @@
 #define RCC_CFGR_OFFSET	  0x04
 #define RCC_CFGR_REGISTER ((volatile uint32_t*)(RCC_BASE_ADDR + RCC_CFGR_OFFSET))
 
+#define SW(x)	 (x)
 #define SW_MASK	 ((1 << 1) | (1 << 0))
 #define SWS_MASK ((1 << 3) | (1 << 2))
+
+#define PLLON(x)	(x << 24)
+#define PLLON_MASK	(PLLON(1U))
+#define PLLRDY(x)	(x << 25)
+#define PLLRDY_MASK (PLLRDY(1U))
+
+#define PLLXTPRE(x)	  (x << 17)
+#define PLLXTPRE_MASK (PLLXTPRE(1U))
+
+#define PLLSRC(x)	(x << 16)
+#define PLLSRC_MASK (PLLSRC(16U))
+
+#define PLLMUL(x)	(x << 18)
+#define PLLMUL_MASK (PLLMUL(1U))
 
 #define MCO_MASK   ((1 << 27) | (1 << 26) | (1 << 25) | (1 << 24))
 #define MCO_SYSCLK ((0 << 27) | (1 << 26) | (0 << 25) | (0 << 24))
@@ -34,9 +49,21 @@ void setup_clk(void)
 	*RCC_RC_REGISTER = (*RCC_RC_REGISTER & ~mask) | value;
 	while (!(*RCC_RC_REGISTER & HSE_RDY_MASK));
 
-	*RCC_CFGR_REGISTER = (*RCC_CFGR_REGISTER & ~SW_MASK) | 0b01;
+	// choose PLLXTPRE original
+	*RCC_CFGR_REGISTER = (*RCC_CFGR_REGISTER & ~PLLXTPRE_MASK) | PLLXTPRE(0);
 
-	while ((*RCC_CFGR_REGISTER & SWS_MASK) >> 2 != 0b01);
+	// choose hse
+	*RCC_CFGR_REGISTER = (*RCC_CFGR_REGISTER & ~PLLSRC_MASK) | PLLSRC(1);
+
+	// choose multiplication
+	*RCC_CFGR_REGISTER = (*RCC_CFGR_REGISTER & ~PLLMUL_MASK) | PLLMUL(0U);
+
+	*RCC_RC_REGISTER = (*RCC_RC_REGISTER) | PLLON(1);
+	while (!(*RCC_RC_REGISTER & PLLRDY_MASK));
+
+	const uint32_t sw_value = SW(2U);
+	*RCC_CFGR_REGISTER		= (*RCC_CFGR_REGISTER & ~SW_MASK) | sw_value;
+	while ((*RCC_CFGR_REGISTER & SWS_MASK) >> 2 != sw_value);
 
 	// TODO: forward clk to the
 	*RCC_CFGR_REGISTER = (*RCC_CFGR_REGISTER & ~MCO_MASK) | MCO_SYSCLK;
