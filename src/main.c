@@ -9,7 +9,7 @@ void k_main(void)
 {
 	setup_pc13();
 	setup_clk();
-	systimer_setup(CLKSRC_CORE, true, 16000000);
+	systimer_setup(CLKSRC_CORE, true, 16000);
 	systimer_enable();
 
 	while (1)

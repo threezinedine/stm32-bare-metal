@@ -42,6 +42,12 @@
 #define GPIOA8_CNF_MASK	  ((1ULL << 35) | (1ULL << 34))
 #define GPIOA8_CNF_VALUE  ((1ULL << 35) | (0ULL << 34))
 
+#define FLASH_ACR_ADDRESS  (0x40022000)
+#define FLASH_ACR_REGISTER ((volatile uint32_t*)(FLASH_ACR_ADDRESS))
+
+#define LATENCY(x)	 ((x))
+#define LATENCY_MASK (LATENCY(7U))
+
 void setup_clk(void)
 {
 	uint32_t mask	 = PLL_ON_MASK | HSE_ON_MASK | HSI_ON_MASK;
@@ -56,7 +62,7 @@ void setup_clk(void)
 	*RCC_CFGR_REGISTER = (*RCC_CFGR_REGISTER & ~PLLSRC_MASK) | PLLSRC(1);
 
 	// choose multiplication
-	*RCC_CFGR_REGISTER = (*RCC_CFGR_REGISTER & ~PLLMUL_MASK) | PLLMUL(0U);
+	*RCC_CFGR_REGISTER = (*RCC_CFGR_REGISTER & ~PLLMUL_MASK) | PLLMUL(7U);
 
 	*RCC_RC_REGISTER = (*RCC_RC_REGISTER) | PLLON(1);
 	while (!(*RCC_RC_REGISTER & PLLRDY_MASK));
@@ -64,6 +70,9 @@ void setup_clk(void)
 	const uint32_t sw_value = SW(2U);
 	*RCC_CFGR_REGISTER		= (*RCC_CFGR_REGISTER & ~SW_MASK) | sw_value;
 	while ((*RCC_CFGR_REGISTER & SWS_MASK) >> 2 != sw_value);
+
+	// setup flash latency
+	*FLASH_ACR_REGISTER = (*FLASH_ACR_REGISTER & ~LATENCY_MASK) | LATENCY(2U);
 
 	// TODO: forward clk to the
 	*RCC_CFGR_REGISTER = (*RCC_CFGR_REGISTER & ~MCO_MASK) | MCO_SYSCLK;
