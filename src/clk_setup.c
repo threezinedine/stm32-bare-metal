@@ -16,18 +16,18 @@
 #define SW_MASK	 ((1 << 1) | (1 << 0))
 #define SWS_MASK ((1 << 3) | (1 << 2))
 
-#define PLLON(x)	(x << 24)
+#define PLLON(x)	((x) << 24)
 #define PLLON_MASK	(PLLON(1U))
-#define PLLRDY(x)	(x << 25)
+#define PLLRDY(x)	((x) << 25)
 #define PLLRDY_MASK (PLLRDY(1U))
 
-#define PLLXTPRE(x)	  (x << 17)
+#define PLLXTPRE(x)	  ((x) << 17)
 #define PLLXTPRE_MASK (PLLXTPRE(1U))
 
-#define PLLSRC(x)	(x << 16)
+#define PLLSRC(x)	((x) << 16)
 #define PLLSRC_MASK (PLLSRC(16U))
 
-#define PLLMUL(x)	(x << 18)
+#define PLLMUL(x)	((x) << 18)
 #define PLLMUL_MASK (PLLMUL(1U))
 
 #define MCO_MASK   ((1 << 27) | (1 << 26) | (1 << 25) | (1 << 24))
