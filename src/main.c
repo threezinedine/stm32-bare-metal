@@ -1,24 +1,16 @@
-#include "clk_setup.h"
-#include "pc13.h"
-#include "sys_timer.h"
-#include <stdint.h>
-
-uint32_t g_systick = 0;
+#include "common.h"
+#include "gpio/pc13.h"
+#include "rcc/rcc.h"
 
 void k_main(void)
 {
-	setup_pc13();
-	setup_clk();
-	systimer_setup(CLKSRC_CORE, true, 16000);
-	systimer_enable();
+	rcc_setup();
+	pc13_setup();
 
 	while (1)
 	{
-	}
-}
+		pc13_toggle();
 
-void SysTick_Handler(void)
-{
-	g_systick++;
-	pc13_toggle();
+		for (uint32_t i = 0; i < 100000; ++i);
+	}
 }

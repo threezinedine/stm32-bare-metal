@@ -6,7 +6,7 @@ LD      = arm-none-eabi-ld
 GDB     = gdb-multiarch
 OPENOCD = openocd
 
-GCC_FLAGS = -mcpu=cortex-m3 -mthumb -g -Wall 
+GCC_FLAGS = -mcpu=cortex-m3 -mthumb -g -Wall -I$(CURDIR)/src
 ASM_FLAGS = 
 
 BUILD_DIR = build
@@ -19,13 +19,14 @@ TARGET_NAME = program
 TARGET_ELF  = $(BIN_DIR)/$(TARGET_NAME).elf
 TARGET_MAP  = $(MAP_DIR)/$(TARGET_NAME).map
 
-C_FILES 	= $(wildcard src/*.c)
+C_FILES 	= $(wildcard src/*.c src/**/*.c)
 C_OBJ_FILES = $(patsubst src/%.c, $(OBJ_DIR)/%.c.o, $(C_FILES))
 
 $(TARGET_ELF): directory $(C_OBJ_FILES)
 	$(LD) -T linker.ld -Map $(TARGET_MAP) -o $@ $(C_OBJ_FILES)
 
 $(OBJ_DIR)/%.c.o: src/%.c
+	mkdir -p $(dir $@) $(dir $(DUMP_DIR)/$*.c.o.dump)
 	$(GCC) $(GCC_FLAGS) -c $< -o $@
 	$(OBJDUMP) -D $@ > $(DUMP_DIR)/$*.c.o.dump
 
