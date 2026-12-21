@@ -1,16 +1,22 @@
+#include "clk_system/clk_system.h"
 #include "common.h"
 #include "gpio/pc13.h"
 #include "rcc/rcc.h"
+#include "timers/timers.h"
 
 void k_main(void)
 {
 	rcc_setup();
 	pc13_setup();
+	clk_setup();
+	system_timer_setup();
 
 	while (1)
 	{
-		pc13_toggle();
-
-		for (uint32_t i = 0; i < 100000; ++i);
 	}
+}
+
+void SysTick_Handler(void)
+{
+	pc13_toggle();
 }
