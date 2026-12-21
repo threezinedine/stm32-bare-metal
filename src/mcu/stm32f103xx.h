@@ -8,4 +8,7 @@
 #define GPIO_PORT_C_ADDR (0x40011000)
 #define GPIO_PORT_D_ADDR (0x40011400)
 
+#define TIM2_ADDR (0x40000000)
+#define TIM3_ADDR (0x40000400)
+
 #endif // _STM32F103xx_H_
