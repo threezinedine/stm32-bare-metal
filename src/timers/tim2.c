@@ -1,6 +1,5 @@
 #include "tim2.h"
 #include "common.h"
-#include "gpio/pa1.h"
 #include "mcu/mcu.h"
 
 #define TIM2_CR1   ((volatile uint32_t*)(TIM2_ADDR + TIMx_CR1_OFFSET))
@@ -14,8 +13,6 @@
 
 void tim2_setup()
 {
-	pa1_setup(); // pa1 be used as output of the TIM2 channel 2
-
 	/**
 	 * SMS (2:0): 000 (Slave mode disabled)
 	 */

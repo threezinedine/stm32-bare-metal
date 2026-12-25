@@ -7,7 +7,8 @@
 void k_main(void)
 {
 	rcc_setup();
-	pc13_setup();
+	pa_setup();
+	pc_setup();
 	clk_setup();
 	system_timer_setup();
 	tim2_setup();

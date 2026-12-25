@@ -1,10 +1,10 @@
-#include "pa1.h"
+#include "pa.h"
 #include "common.h"
 #include "mcu/mcu.h"
 
 #define GPIOA_CRL ((volatile uint32_t*)(GPIO_PORT_A_ADDR + GPIOx_CRL_OFFSET))
 
-void pa1_setup()
+void pa_setup()
 {
 	/**
 	 * CNF1  (7:6): 10 (Alternative output push-pull)

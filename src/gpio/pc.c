@@ -1,11 +1,11 @@
-#include "pc13.h"
+#include "pc.h"
 #include "common.h"
 #include "mcu/mcu.h"
 
 #define GPIOC_CRH ((volatile uint32_t*)(GPIO_PORT_C_ADDR + GPIOx_CRH_OFFSET))
 #define GPIOC_ODR ((volatile uint32_t*)(GPIO_PORT_C_ADDR + GPIOx_ODR_OFFSET))
 
-void pc13_setup()
+void pc_setup()
 {
 	/**
 	 * CNF13  (23, 22): 00
