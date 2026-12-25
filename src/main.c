@@ -28,8 +28,9 @@ void SysTick_Handler(void)
 	if (toggle_led)
 	{
 		pc13_toggle();
-		toggle_counts++;
 	}
+
+	toggle_counts++;
 
 	if (toggle_counts == 5)
 	{

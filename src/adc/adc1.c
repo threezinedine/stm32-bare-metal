@@ -27,6 +27,8 @@ void adc1_setup()
 	 * EOCIE (5): SET
 	 */
 	*ADC1_CR1 = *ADC1_CR1 BIT_SET(5);
+
+	adc1_start(); // start the adc1 first
 }
 
 void adc1_start()
