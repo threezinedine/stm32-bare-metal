@@ -11,4 +11,7 @@
 #define TIM2_ADDR (0x40000000)
 #define TIM3_ADDR (0x40000400)
 
+#define ADC1_ADDR (0x40012400)
+#define ADC2_ADDR (0x40012800)
+
 #endif // _STM32F103xx_H_

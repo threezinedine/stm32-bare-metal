@@ -26,4 +26,14 @@
 #define TIMx_CCR3_OFFSET  (0x3C)
 #define TIMx_CCR4_OFFSET  (0x40)
 
+#define ADCx_SR_OFFSET	  (0x00)
+#define ADCx_CR1_OFFSET	  (0x04)
+#define ADCx_CR2_OFFSET	  (0x08)
+#define ADCx_SMPR1_OFFSET (0x0C)
+#define ADCx_SMPR2_OFFSET (0x10)
+#define ADCx_SQR1_OFFSET  (0x2C)
+#define ADCx_SQR2_OFFSET  (0x30)
+#define ADCx_SQR3_OFFSET  (0x34)
+#define ADCx_DR_OFFSET	  (0x4C)
+
 #endif // _REGISTER_MAP_H_

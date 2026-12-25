@@ -1,0 +1,7 @@
+#ifndef _STM32F103C6T6_H_
+#define _STM32F103C6T6_H_
+
+#define ISR_VECTOR_SIZE (68)
+#define SRAM_SIZE		(10 * 1024) // 10KB
+
+#endif // _STM32F103C6T6_H_

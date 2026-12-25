@@ -11,8 +11,9 @@ void rcc_setup()
 	/**
 	 * IPOCEN (4): SET
 	 * IPOAEN (2): SET
+	 * ADC1   (9): SET
 	 */
-	*RCC_APB2ENR = *RCC_APB2ENR BIT_SET(4) BIT_SET(2);
+	*RCC_APB2ENR = *RCC_APB2ENR BIT_SET(4) BIT_SET(2) BIT_SET(9);
 
 	/**
 	 * TIM2 (0): SET
