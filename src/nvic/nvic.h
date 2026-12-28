@@ -6,13 +6,6 @@
 
 enum isr_handler_type
 {
-	ISR_HANDLER_TYPE_Reset = 1,
-#define ARM_INTERRUPT_DEF(interrupt) ISR_HANDLER_TYPE_##interrupt,
-#define ARM_INTERRUPT_RESERVED()	 CONCAT(ISR_HANDLER_TYPE_RESERVED_, __LINE__),
-#include "arm_interrupts.def"
-#undef ARM_INTERRUPT_RESERVED
-#undef ARM_INTERRUPT_DEF
-
 #define INTERRUPT_DEF(interrupt) ISR_HANDLER_TYPE_##interrupt,
 #include "mcu/interrupts_def.h"
 #undef INTERRUPT_DEF
