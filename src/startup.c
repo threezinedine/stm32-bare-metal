@@ -1,4 +1,4 @@
-#include "mcu/stm32f103c6t6/config.h"
+#include "mcu/config.h"
 #include <stdint.h>
 
 #define SRAM_START_ADDR				   (0x20000000)
@@ -9,24 +9,26 @@ static void Reset_Handler(void);
 static void Default_Handler(void);
 
 #define ARM_INTERRUPT_DEF(interrupt) void interrupt##_Handler(void) __attribute__((weak, alias("Default_Handler")));
+#define ARM_INTERRUPT_RESERVED()
 #include "arm_interrupts.def"
+#undef ARM_INTERRUPT_RESERVED
 #undef ARM_INTERRUPT_DEF
 
 #define INTERRUPT_DEF(interrupt) void interrupt##_Handler(void) __attribute__((weak, alias("Default_Handler")));
-#include "mcu/stm32f103c6t6/interrupts.def"
+#include "mcu/interrupts_def.h"
 #undef INTERRUPT_DEF
 
 uint32_t isr_vector[CORTEX_DEFAULT_ISR_VECTOR_SIZE + ISR_VECTOR_SIZE] __attribute__((section(".isr_vector"))) = {
 	STACK_TOP,
 	(uint32_t)Reset_Handler,
 #define ARM_INTERRUPT_DEF(interrupt) (uint32_t)interrupt##_Handler,
-#define ARM_INTERRUPT_REVERSED()	 0,
+#define ARM_INTERRUPT_RESERVED()	 0,
 #include "arm_interrupts.def"
-#undef ARM_INTERRUPT_REVERSED
+#undef ARM_INTERRUPT_RESERVED
 #undef ARM_INTERRUPT_DEF
 
 #define INTERRUPT_DEF(interrupt) (uint32_t)interrupt##_Handler,
-#include "mcu/stm32f103c6t6/interrupts.def"
+#include "mcu/interrupts_def.h"
 #undef INTERRUPT_DEF
 };
 

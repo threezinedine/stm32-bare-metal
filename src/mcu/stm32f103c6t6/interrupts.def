@@ -1,4 +1,4 @@
-#ifndef INTERRUPT_DEF(interrupt)
+#ifndef INTERRUPT_DEF
 #define INTERRUPT_DEF(interrupt)
 #endif
 
